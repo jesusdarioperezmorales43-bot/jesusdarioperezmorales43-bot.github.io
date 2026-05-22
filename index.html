@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amor Vertical</title>
+  <style>
+    :root {
+      --background: #fdf3fb;
+      --card: rgba(255, 255, 255, 0.92);
+      --border: rgba(255, 182, 216, 0.75);
+      --text: #4b3147;
+      --muted: #7a5d72;
+      --accent: #f7b2d7;
+      --shadow: 0 30px 65px rgba(139, 78, 122, 0.12);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, rgba(255, 229, 240, 0.9), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(221, 207, 252, 0.85), transparent 35%),
+        var(--background);
+      min-height: 100vh;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 20%, rgba(255, 184, 212, 0.18), transparent 17%),
+        radial-gradient(circle at 80% 15%, rgba(202, 228, 255, 0.18), transparent 15%),
+        radial-gradient(circle at 55% 85%, rgba(255, 245, 217, 0.2), transparent 15%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    main {
+      width: min(1160px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+    .hero {
+      display: grid;
+      gap: 1.5rem;
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      margin: 0;
+      letter-spacing: 0.14em;
+      line-height: 1.05;
+      color: #833866;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.9s ease-out forwards;
+    }
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.9s ease-out forwards;
+      animation-delay: 0.2s;
+    }
+    .hero .reminder {
+      margin-top: 1rem;
+      display: inline-flex;
+      gap: 0.75rem;
+      align-items: center;
+      color: #a75996;
+      font-weight: 600;
+    }
+    .hero .reminder::before {
+      content: '❤';
+      font-size: 1.05rem;
+      display: inline-block;
+    }
+
+    .section-title {
+      display: grid;
+      gap: 0.8rem;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      color: #7a375f;
+    }
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 38px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card.large {
+      padding: 2.4rem;
+    }
+    .card.large p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.05rem;
+    }
+    .image-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .image-grid .image-card {
+      min-height: 520px;
+      display: grid;
+      align-items: end;
+    }
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .image-card:hover img {
+      transform: scale(1.05);
+    }
+    .caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.8rem 1.8rem 2.2rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(253, 243, 251, 0.97) 70%);
+      color: #56364f;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .caption strong {
+      display: block;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #b6498f;
+    }
+    .caption p {
+      margin: 0;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+    .brainstorm {
+      display: grid;
+      gap: 1.4rem;
+    }
+    .quote-box {
+      background: linear-gradient(180deg, rgba(255, 245, 248, 0.98), rgba(255, 224, 239, 0.9));
+      border: 1px solid rgba(255, 183, 213, 0.85);
+      border-radius: 30px;
+      padding: 1.8rem;
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .quote-box.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .quote-box p {
+      margin: 0;
+      line-height: 1.85;
+      font-size: 1rem;
+    }
+    .footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem 0;
+      color: #6a4a68;
+      font-size: 0.95rem;
+    }
+    .footer strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      color: #8e3d80;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media (min-width: 780px) {
+      .image-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero {
+        padding-top: 5rem;
+      }
+      .hero p {
+        font-size: 1.2rem;
+      }
+    }
+    @media (min-width: 1080px) {
+      .hero {
+        padding-top: 6rem;
+      }
+      .image-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>El latido suave de nuestro cuento</h1>
+      <p>Este espacio es solo para ti: imágenes verticales, frases románticas y un recorrido que respira ternura, como si cada fotografía fuera un verso que te busca.</p>
+      <div class="reminder">abierto a sentir cada palabra y cada imagen</div>
+    </section>
+
+    <section class="section-title">
+      <h2>Galería en vertical</h2>
+      <p>Las fotos están organizadas de forma clara y fresca. Cada toma aparece en su propio espacio con una frase suave, sin números ni listas forzadas.</p>
+    </section>
+
+    <section class="image-grid">
+      <article class="card image-card reveal">
+        <img src="WhatsApp Image 2026-05-20 at 5.00.27 PM.jpeg" alt="Imagen romántica 1" />
+        <div class="caption">
+          <strong>Siempre aquí</strong>
+          <p>aquí estoy para ti, en el mismo lugar, con el mismo amor y la misma esperanza que nunca se apaga.</p>
+        </div>
+      </article>
+
+      <article class="card image-card reveal">
+        <img src="WhatsApp Image 2026-05-20 at 5.00.jpeg" alt="Imagen romántica 2" />
+        <div class="caption">
+          <strong>Tu abrazo</strong>
+          <p>eres el amor de todos los días de mi vida, el abrazo que hace del mundo un lugar más tierno.</p>
+        </div>
+      </article>
+
+      <article class="card image-card reveal">
+        <img src="WhatsApp Image .jpeg" alt="Imagen romántica 3" />
+        <div class="caption">
+          <strong>Tu llegada</strong>
+          <p>cómo no quererte si mi corazoncito volvió a sentirse feliz desde que llegaste a mi vida.</p>
+        </div>
+      </article>
+
+      <article class="card image-card reveal">
+        <img src="WhatsApp Im.jpeg" alt="Imagen romántica 4" />
+        <div class="caption">
+          <strong>Un destino inesperado</strong>
+          <p>qué milagro que un día, sin buscarlo, hicimos clic y tu existencia cambió mi mundo.</p>
+        </div>
+      </article>
+
+      <article class="card image-card reveal">
+        <img src="WhatsApp Image 2026-05-20 at.jpeg" alt="Imagen romántica 5" />
+        <div class="caption">
+          <strong>Siempre juntos</strong>
+          <p>cada día contigo es un nuevo recuerdo que guardo con ternura, como si nuestro amor bailara en silencio.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-title">
+      <h2>Ideas para enamorar aún más</h2>
+      <p>Las frases fluyen como pétalos. Están presentes cuando el corazón recuerda detalles, cuando la sonrisa aparece sin razón y cuando el amor crece con tranquilidad.</p>
+    </section>
+
+    <section class="brainstorm">
+      <article class="quote-box reveal">
+        <p>me enamora la forma en que tu nombre ilumina mis pensamientos y convierte un día cualquiera en algo especial.</p>
+      </article>
+      <article class="quote-box reveal">
+        <p>estas frases están hechas para ti, para que nunca olvides que eres el latido más bonito que llegó a este corazón.</p>
+      </article>
+      <article class="quote-box reveal">
+        <p>desde que apareciste, cada sonrisa mia lleva tu reflejo, y cada silencio se siente completo contigo al lado.</p>
+      </article>
+      <article class="quote-box reveal">
+        <p>amarte es descubrir que la vida puede ser más suave, más dulce y más cálida con solo mirarte.</p>
+      </article>
+    </section>
+
+    <section class="card large reveal">
+      <p>Este diseño ahora ordena tus imágenes móviles en un flujo vertical relajado. El amor se presenta sin reglas rígidas, con bloques visuales limpios y una sensación de calma pastel.</p>
+    </section>
+
+    <section class="footer reveal">
+      <strong>Gracias por ser mi inspiración</strong>
+      <p>deja que este paseo romántico sea un pequeño regalo, hecho para sentir que cada imagen y cada línea te abrazan con cariño.</p>
+    </section>
+  </main>
+
+  <script>
+    const revealTargets = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    revealTargets.forEach((target) => observer.observe(target));
+
+    const images = document.querySelectorAll('.image-card img');
+    window.addEventListener('scroll', () => {
+      images.forEach((img) => {
+        const rect = img.getBoundingClientRect();
+        const speed = 0.07;
+        const y = rect.top * speed;
+        img.style.transform = `translateY(${y}px) scale(1.02)`;
+      });
+    });
+  </script>
+</body>
+</html>
